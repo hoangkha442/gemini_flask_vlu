@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Gemini Studio · Introduction{% endblock %}
+
+{% block page_content %}
+<section class="product-page">
+    <div class="page-header">
+        <div>
+            <div class="section-label">Introduction</div>
+            <h1>Tổng quan sản phẩm và cấu trúc website</h1>
+            <p>Website được tổ chức theo mô hình product interface với route riêng cho Chat, Introduction và Settings.</p>
+        </div>
+    </div>
+
+    <div class="intro-grid">
+        <section class="page-card">
+            <h2>Chat route</h2>
+            <p class="card-copy">Trang chính phục vụ hội thoại đa phương thức. Người dùng có thể gửi prompt, kéo thả ảnh hoặc tài liệu và xem phản hồi dưới dạng Markdown đã format.</p>
+        </section>
+
+        <section class="page-card">
+            <h2>Settings route</h2>
+            <p class="card-copy">Trang thiết lập chứa toàn bộ cấu hình cho model, generation, streaming và hành vi lưu trữ của sản phẩm.</p>
+        </section>
+
+        <section class="page-card">
+            <h2>Sidebar system</h2>
+            <p class="card-copy">Sidebar hiển thị điều hướng, model hiện tại, ô tìm kiếm conversation, danh sách phiên và hỗ trợ thu gọn bằng hamburger bar.</p>
+        </section>
+
+        <section class="page-card">
+            <h2>Response behavior</h2>
+            <p class="card-copy">Trong lúc model phản hồi, giao diện assistant hiển thị ba chấm chuyển động. Sau đó nội dung được render bằng Markdown để tăng khả năng đọc.</p>
+        </section>
+
+        <section class="page-card wide">
+            <h2>Lưu trữ và vận hành</h2>
+            <p class="card-copy">Conversation và settings được lưu ở localStorage của trình duyệt. File đính kèm được lưu tại thư mục uploads trên server Flask để có thể mở lại trong lịch sử hội thoại.</p>
+        </section>
+    </div>
+</section>
+{% endblock %}

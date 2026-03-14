@@ -1,0 +1,45 @@
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+        <div class="sidebar-icon-row">
+            <button type="button" class="icon-btn" id="sidebarMenuBtn" aria-label="Thu gọn sidebar">
+                <span></span><span></span><span></span>
+            </button>
+            <button type="button" class="icon-btn" id="sidebarSearchBtn" aria-label="Mở tìm kiếm conversation">⌕</button>
+        </div>
+
+        <button type="button" class="primary-btn" id="newConversationBtn">Cuộc trò chuyện mới</button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('chat_page') }}" class="nav-link {% if active_page == 'chat' %}active{% endif %}">Chat</a>
+        <a href="{{ url_for('introduction_page') }}" class="nav-link {% if active_page == 'introduction' %}active{% endif %}">Introduction</a>
+        <a href="{{ url_for('settings_page') }}" class="nav-link {% if active_page == 'settings' %}active{% endif %}">Settings</a>
+    </nav>
+
+    <section class="sidebar-card">
+        <div class="sidebar-card-title">Model đang dùng</div>
+        <div class="sidebar-model-pill" id="sidebarModelName">Gemini 2.5 Flash</div>
+        <select id="sidebarModelSelect" class="sidebar-model-select">
+            {% for item in models %}
+            <option value="{{ item.value }}">{{ item.label }}</option>
+            {% endfor %}
+        </select>
+        <a class="inline-link" href="{{ url_for('settings_page') }}">Mở trang Settings</a>
+    </section>
+
+    <section class="sidebar-card sidebar-search-card" id="sidebarSearchCard">
+        <div class="sidebar-card-title">Tìm conversation</div>
+        <input id="sidebarConversationSearch" class="sidebar-search" type="text" placeholder="Tìm theo tiêu đề hoặc nội dung" autocomplete="off" />
+    </section>
+
+    <section class="sidebar-card sidebar-conversations-card">
+        <div class="sidebar-card-title">Conversations</div>
+        <div class="sidebar-conversation-list" id="sidebarConversationList">
+            <div class="sidebar-empty">Chưa có conversation nào.</div>
+        </div>
+    </section>
+
+    <div class="sidebar-footer">
+        <a href="{{ url_for('settings_page') }}" class="footer-link">Cài đặt và trợ giúp</a>
+    </div>
+</aside>

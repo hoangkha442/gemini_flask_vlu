@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Gemini Studio · Chat{% endblock %}
+
+{% block page_content %}
+<section class="chat-layout">
+    <div class="chat-main-panel panel-surface">
+        <div class="conversation-header">
+            <div>
+                <div class="section-label">Chat</div>
+                <h1 id="conversationTitle">Workspace chính</h1>
+                <p id="conversationMeta">Sẵn sàng tiếp nhận prompt, ảnh và tài liệu.</p>
+            </div>
+            <div class="conversation-actions">
+                <button type="button" class="ghost-btn" id="copyLastBtn">Copy phản hồi cuối</button>
+                <button type="button" class="ghost-btn" id="exportConversationBtn">Export JSON</button>
+                <button type="button" class="ghost-btn danger" id="deleteConversationBtn">Xóa conversation</button>
+                <div class="status-pill" id="statusPill">Ready</div>
+            </div>
+        </div>
+
+        <div class="hero-state" id="heroState">
+            <div class="hero-kicker">Gemini Studio</div>
+            <h2 class="hero-title">Nền tảng hội thoại đa phương thức cho nội dung, hình ảnh và tài liệu.</h2>
+            <p class="hero-copy">
+                Giao diện chính tập trung vào trải nghiệm hội thoại. Model, tài liệu đính kèm, lịch sử phiên và các trang cấu hình được tổ chức theo hướng sản phẩm để thao tác nhanh và rõ ràng.
+            </p>
+            <div class="prompt-chip-group">
+                {% for item in starter_prompts %}
+                <button type="button" class="prompt-chip" data-prompt="{{ item }}">{{ item }}</button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="chat-thread hidden" id="chatThread"></div>
+
+        <form id="composerForm" class="composer-panel" novalidate>
+            <div class="composer-top-row">
+                <div>
+                    <div class="section-label">Composer</div>
+                    <div class="composer-heading">Soạn prompt và gửi tới Gemini</div>
+                </div>
+                <div class="model-indicator-wrap">
+                    <span class="muted-label">Model</span>
+                    <span class="model-indicator" id="modelShortcutLabel">Gemini 2.5 Flash</span>
+                </div>
+            </div>
+
+            <label class="field-label" for="promptInput">Prompt</label>
+            <textarea id="promptInput" rows="5" class="composer-textarea" placeholder="Nhập prompt, câu hỏi hoặc yêu cầu phân tích nội dung..."></textarea>
+            <div class="field-error" data-error-for="prompt"></div>
+            <div class="field-error" data-error-for="attachments"></div>
+
+            <div class="dropzone" id="dropzone">
+                <div class="dropzone-title">Kéo thả ảnh hoặc tài liệu vào đây</div>
+                <div class="dropzone-subtitle">Hỗ trợ ảnh cho multimodal và PDF, TXT, Markdown cho phân tích nội dung.</div>
+                <label class="secondary-btn upload-inline-btn">
+                    <input id="attachmentInput" type="file" multiple accept="{{ upload_accept }}" hidden />
+                    Chọn tệp từ máy
+                </label>
+            </div>
+
+            <div class="attachment-grid" id="pendingAttachments">
+                <div class="empty-attachments">Chưa có tệp nào trong lượt gửi này.</div>
+            </div>
+
+            <div class="composer-footer-row">
+                <div class="composer-hint">Enter để gửi, Shift + Enter để xuống dòng. Thiết lập có thể thay đổi ở trang Settings.</div>
+                <button type="submit" class="primary-send-btn" id="sendBtn">Gửi</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

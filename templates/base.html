@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Gemini Studio{% endblock %}</title>
+
+    <script>
+        (function () {
+            try {
+                const theme = localStorage.getItem("gemini_routed_studio_theme") || "dark";
+                const resolved = theme === "system"
+                    ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+                    : theme;
+                document.documentElement.setAttribute("data-theme", resolved);
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+</head>
+<body data-page="{{ active_page }}">
+    <script id="bootstrap-data" type="application/json">
+        {{ {
+            "models": models,
+            "defaults": defaults,
+            "starter_prompts": starter_prompts,
+            "upload_accept": upload_accept,
+            "active_page": active_page
+        } | tojson }}
+    </script>
+
+    <div class="app-shell">
+        {% include "partials/sidebar.html" %}
+
+        <div class="content-shell">
+            <header class="topbar">
+                <div class="topbar-meta">
+                    <div class="topbar-title">Gemini Studio</div>
+                    <div class="topbar-subtitle">
+                        {% if active_page == 'chat' %}
+                        Workspace hội thoại đa phương thức
+                        {% elif active_page == 'introduction' %}
+                        Giới thiệu sản phẩm và kiến trúc giao diện
+                        {% else %}
+                        Thiết lập mô hình và trải nghiệm sử dụng
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <a class="topbar-link" href="{{ url_for('introduction_page') }}">Overview</a>
+                    <a class="topbar-link" href="{{ url_for('settings_page') }}">Settings</a>
+                    <div class="avatar-badge">K</div>
+                </div>
+            </header>
+
+            <main class="page-area">
+                {% block page_content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
